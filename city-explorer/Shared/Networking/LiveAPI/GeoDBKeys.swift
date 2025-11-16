@@ -9,5 +9,5 @@ import Foundation
 
 enum GeoDBKeys {
     static let apiKey = ""
-    static let host = "wft-geo-db.p.rapidapi.com"
+    static let host = ""
 }
