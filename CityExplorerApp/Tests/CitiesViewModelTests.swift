@@ -1,5 +1,5 @@
 import XCTest
-@testable import city_explorer
+@testable import CityExplorerApp
 
 @MainActor
 final class CitiesViewModelTests: XCTestCase {

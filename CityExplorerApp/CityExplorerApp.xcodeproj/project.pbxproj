@@ -12,21 +12,13 @@
 			containerPortal = 8C34D9EE2E6F8B3C001A16FA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8C34D9F52E6F8B3C001A16FA;
-			remoteInfo = "final-task";
-		};
-		8C34DA0E2E6F8B3E001A16FA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 8C34D9EE2E6F8B3C001A16FA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8C34D9F52E6F8B3C001A16FA;
-			remoteInfo = "final-task";
+			remoteInfo = CityExplorerApp;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		8C34D9F62E6F8B3C001A16FA /* city-explorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "city-explorer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8C34DA032E6F8B3E001A16FA /* city-explorerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "city-explorerTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8C34DA0D2E6F8B3E001A16FA /* city-explorerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "city-explorerUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C34D9F62E6F8B3C001A16FA /* CityExplorerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CityExplorerApp.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C34DA032E6F8B3E001A16FA /* CityExplorerAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "CityExplorerAppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -77,13 +69,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8C34DA0A2E6F8B3E001A16FA /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -103,9 +88,8 @@
 		8C34D9F72E6F8B3C001A16FA /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8C34D9F62E6F8B3C001A16FA /* city-explorer.app */,
-				8C34DA032E6F8B3E001A16FA /* city-explorerTests.xctest */,
-				8C34DA0D2E6F8B3E001A16FA /* city-explorerUITests.xctest */,
+				8C34D9F62E6F8B3C001A16FA /* CityExplorerApp.app */,
+				8C34DA032E6F8B3E001A16FA /* CityExplorerAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -113,9 +97,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		8C34D9F52E6F8B3C001A16FA /* city-explorer */ = {
+		8C34D9F52E6F8B3C001A16FA /* CityExplorerApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8C34DA172E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "city-explorer" */;
+			buildConfigurationList = 8C34DA172E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "CityExplorerApp" */;
 			buildPhases = (
 				8C34D9F22E6F8B3C001A16FA /* Sources */,
 				8C34D9F32E6F8B3C001A16FA /* Frameworks */,
@@ -132,16 +116,16 @@
 				8C34DA302E70F975001A16FA /* Resources */,
 				8C8C649D2E7AD9B5006F2928 /* Screens */,
 			);
-			name = "city-explorer";
+			name = "CityExplorerApp";
 			packageProductDependencies = (
 			);
-			productName = "final-task";
-			productReference = 8C34D9F62E6F8B3C001A16FA /* city-explorer.app */;
+			productName = CityExplorerApp;
+			productReference = 8C34D9F62E6F8B3C001A16FA /* CityExplorerApp.app */;
 			productType = "com.apple.product-type.application";
 		};
-		8C34DA022E6F8B3E001A16FA /* city-explorerTests */ = {
+		8C34DA022E6F8B3E001A16FA /* CityExplorerAppTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8C34DA1A2E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "city-explorerTests" */;
+			buildConfigurationList = 8C34DA1A2E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "CityExplorerAppTests" */;
 			buildPhases = (
 				8C34D9FF2E6F8B3E001A16FA /* Sources */,
 				8C34DA002E6F8B3E001A16FA /* Frameworks */,
@@ -155,32 +139,12 @@
 			fileSystemSynchronizedGroups = (
 				8C34DA062E6F8B3E001A16FA /* Tests */,
 			);
-			name = "city-explorerTests";
+			name = "CityExplorerAppTests";
 			packageProductDependencies = (
 			);
-			productName = "final-taskTests";
-			productReference = 8C34DA032E6F8B3E001A16FA /* city-explorerTests.xctest */;
+			productName = CityExplorerAppTests;
+			productReference = 8C34DA032E6F8B3E001A16FA /* CityExplorerAppTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		8C34DA0C2E6F8B3E001A16FA /* city-explorerUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 8C34DA1D2E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "city-explorerUITests" */;
-			buildPhases = (
-				8C34DA092E6F8B3E001A16FA /* Sources */,
-				8C34DA0A2E6F8B3E001A16FA /* Frameworks */,
-				8C34DA0B2E6F8B3E001A16FA /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				8C34DA0F2E6F8B3E001A16FA /* PBXTargetDependency */,
-			);
-			name = "city-explorerUITests";
-			packageProductDependencies = (
-			);
-			productName = "final-taskUITests";
-			productReference = 8C34DA0D2E6F8B3E001A16FA /* city-explorerUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -199,13 +163,9 @@
 						CreatedOnToolsVersion = 16.4;
 						TestTargetID = 8C34D9F52E6F8B3C001A16FA;
 					};
-					8C34DA0C2E6F8B3E001A16FA = {
-						CreatedOnToolsVersion = 16.4;
-						TestTargetID = 8C34D9F52E6F8B3C001A16FA;
-					};
 				};
 			};
-			buildConfigurationList = 8C34D9F12E6F8B3C001A16FA /* Build configuration list for PBXProject "city-explorer" */;
+			buildConfigurationList = 8C34D9F12E6F8B3C001A16FA /* Build configuration list for PBXProject "CityExplorerApp" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -220,9 +180,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8C34D9F52E6F8B3C001A16FA /* city-explorer */,
-				8C34DA022E6F8B3E001A16FA /* city-explorerTests */,
-				8C34DA0C2E6F8B3E001A16FA /* city-explorerUITests */,
+				8C34D9F52E6F8B3C001A16FA /* CityExplorerApp */,
+				8C34DA022E6F8B3E001A16FA /* CityExplorerAppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -236,13 +195,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		8C34DA012E6F8B3E001A16FA /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8C34DA0B2E6F8B3E001A16FA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -266,25 +218,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8C34DA092E6F8B3E001A16FA /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
 		8C34DA052E6F8B3E001A16FA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 8C34D9F52E6F8B3C001A16FA /* city-explorer */;
+			target = 8C34D9F52E6F8B3C001A16FA /* CityExplorerApp */;
 			targetProxy = 8C34DA042E6F8B3E001A16FA /* PBXContainerItemProxy */;
-		};
-		8C34DA0F2E6F8B3E001A16FA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8C34D9F52E6F8B3C001A16FA /* city-explorer */;
-			targetProxy = 8C34DA0E2E6F8B3E001A16FA /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -435,7 +375,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mateusz.iostest;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.mwojtowicz.CityExplorerApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -464,7 +404,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mateusz.iostest;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.mwojtowicz.CityExplorerApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -482,12 +422,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "epam.final-taskTests";
+				PRODUCT_BUNDLE_IDENTIFIER = eu.mwojtowicz.CityExplorerAppTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/city-explorer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/city-explorer";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CityExplorerApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CityExplorerApp";
 			};
 			name = Debug;
 		};
@@ -501,53 +441,19 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "epam.final-taskTests";
+				PRODUCT_BUNDLE_IDENTIFIER = eu.mwojtowicz.CityExplorerAppTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/city-explorer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/city-explorer";
-			};
-			name = Release;
-		};
-		8C34DA1E2E6F8B3E001A16FA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = N5FKUP5FC6;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "epam.final-taskUITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = "final-task";
-			};
-			name = Debug;
-		};
-		8C34DA1F2E6F8B3E001A16FA /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = N5FKUP5FC6;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "epam.final-taskUITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = "final-task";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CityExplorerApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CityExplorerApp";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		8C34D9F12E6F8B3C001A16FA /* Build configuration list for PBXProject "city-explorer" */ = {
+		8C34D9F12E6F8B3C001A16FA /* Build configuration list for PBXProject "CityExplorerApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8C34DA152E6F8B3E001A16FA /* Debug */,
@@ -556,7 +462,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8C34DA172E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "city-explorer" */ = {
+		8C34DA172E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "CityExplorerApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8C34DA182E6F8B3E001A16FA /* Debug */,
@@ -565,20 +471,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8C34DA1A2E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "city-explorerTests" */ = {
+		8C34DA1A2E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "CityExplorerAppTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8C34DA1B2E6F8B3E001A16FA /* Debug */,
 				8C34DA1C2E6F8B3E001A16FA /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		8C34DA1D2E6F8B3E001A16FA /* Build configuration list for PBXNativeTarget "city-explorerUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				8C34DA1E2E6F8B3E001A16FA /* Debug */,
-				8C34DA1F2E6F8B3E001A16FA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
