@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct final_taskApp: App {
+struct CityExplorerApp: App {
     
     @MainActor private let repo = FavoritesRepositoryImpl()
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
