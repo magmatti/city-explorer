@@ -30,6 +30,7 @@ DerivedData/
 
 ## User settings
 xcuserdata/
+Config/Local.xcconfig
 *.xcscmblueprint
 *.xccheckout
 IDEWorkspaceChecks.plist

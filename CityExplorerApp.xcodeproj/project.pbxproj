@@ -32,6 +32,11 @@
 			path = CityExplorerAppTests;
 			sourceTree = "<group>";
 		};
+		8C7C0F1A2F11A00000C0F1A0 /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,6 +60,7 @@
 		8C34D9ED2E6F8B3C001A16FA = {
 			isa = PBXGroup;
 			children = (
+				8C7C0F1A2F11A00000C0F1A0 /* Config */,
 				8C34D9F82E6F8B3C001A16FA /* CityExplorerApp */,
 				8C34DA062E6F8B3E001A16FA /* CityExplorerAppTests */,
 				8C34D9F72E6F8B3C001A16FA /* Products */,
@@ -203,6 +209,8 @@
 /* Begin XCBuildConfiguration section */
 		8C34DA152E6F8B3E001A16FA /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8C7C0F1A2F11A00000C0F1A0 /* Config */;
+			baseConfigurationReferenceRelativePath = Base.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -268,6 +276,8 @@
 		};
 		8C34DA162E6F8B3E001A16FA /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8C7C0F1A2F11A00000C0F1A0 /* Config */;
+			baseConfigurationReferenceRelativePath = Base.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;

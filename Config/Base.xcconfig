@@ -1,0 +1,6 @@
+// Build settings shared by every configuration.
+//
+// Personal values (signing team, later the API key) live in Local.xcconfig,
+// which is gitignored. Create it from Local.example.xcconfig. Without it the
+// app still builds for the simulator.
+#include? "Local.xcconfig"
