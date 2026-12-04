@@ -1,9 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
 # Xcode
 #
 # gitignore contributors: remember to update Global/Xcode.gitignore, Objective-C.gitignore & Swift.gitignore
 
+## Build output
+build/
+DerivedData/
+*.xcresult
+*.xcarchive
+*.moved-aside
+
 ## User settings
 xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+IDEWorkspaceChecks.plist
 
 ## Obj-C/Swift specific
 *.hmap
@@ -60,3 +89,7 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Claude Code (local only)
+CLAUDE.md
+.claude/settings.local.json
