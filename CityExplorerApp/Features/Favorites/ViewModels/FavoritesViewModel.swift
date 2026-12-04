@@ -6,7 +6,6 @@ final class FavoritesViewModel: ObservableObject {
     
     @Published private(set) var items: [FavoriteCity] = []
     private let repo: FavoritesRepository
-    private var bag = Set<AnyCancellable>()
 
     init(repo: FavoritesRepository) {
         self.repo = repo
@@ -17,9 +16,5 @@ final class FavoritesViewModel: ObservableObject {
 
     func remove(at offsets: IndexSet) {
         repo.remove(at: offsets)
-    }
-    
-    func isFavorite(id: String) -> Bool {
-        repo.isFavorite(id: id)
     }
 }

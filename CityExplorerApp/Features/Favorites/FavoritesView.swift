@@ -65,7 +65,6 @@ struct FavoritesView: View {
                             } label: { Label("Remove", systemImage: "trash") }
                         }
                     }
-                    .onDelete(perform: vm.remove)
                 }
             }
             .listStyle(.plain)

@@ -11,12 +11,4 @@ struct FavoriteCity: Codable, Identifiable, Hashable {
     var population: Int? = nil
     var timezone: String? = nil
     var addedAt: Date = Date()
-    
-    static func makeId(
-        country: String,
-        region: String,
-        capital: String
-    ) -> String {
-        "\(country):\(region):\(capital)"
-    }
 }
