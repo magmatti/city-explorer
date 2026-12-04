@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import city_explorer
+@testable import CityExplorerApp
 
 final class FavoritesManagerTests: XCTestCase {
     

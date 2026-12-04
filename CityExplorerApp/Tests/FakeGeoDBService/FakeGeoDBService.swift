@@ -1,6 +1,6 @@
 import Foundation
 import Combine
-@testable import city_explorer
+@testable import CityExplorerApp
 
 final class FakeGeoDBService: GeoDBService {
 

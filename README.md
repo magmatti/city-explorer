@@ -70,7 +70,7 @@ git clone https://github.com/magmatti/city-explorer.git
 2. Open the project in Xcode:
 
 ```bash
-open city-explorer.xcodeproj
+open CityExplorerApp/CityExplorerApp.xcodeproj
 ```
 
 3. Build and run the project using an iPhone simulator.
