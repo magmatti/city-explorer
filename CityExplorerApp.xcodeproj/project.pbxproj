@@ -22,34 +22,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8C124BF72E784DC600CE51F0 /* DesignSystem */ = {
+		8C34D9F82E6F8B3C001A16FA /* CityExplorerApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = DesignSystem;
+			path = CityExplorerApp;
 			sourceTree = "<group>";
 		};
-		8C34D9F82E6F8B3C001A16FA /* App */ = {
+		8C34DA062E6F8B3E001A16FA /* CityExplorerAppTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = App;
-			sourceTree = "<group>";
-		};
-		8C34DA062E6F8B3E001A16FA /* Tests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Tests;
-			sourceTree = "<group>";
-		};
-		8C34DA202E70EB29001A16FA /* Shared */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Shared;
-			sourceTree = "<group>";
-		};
-		8C34DA302E70F975001A16FA /* Resources */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Resources;
-			sourceTree = "<group>";
-		};
-		8C8C649D2E7AD9B5006F2928 /* Screens */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Screens;
+			path = CityExplorerAppTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -75,13 +55,9 @@
 		8C34D9ED2E6F8B3C001A16FA = {
 			isa = PBXGroup;
 			children = (
-				8C34D9F82E6F8B3C001A16FA /* App */,
-				8C34DA062E6F8B3E001A16FA /* Tests */,
+				8C34D9F82E6F8B3C001A16FA /* CityExplorerApp */,
+				8C34DA062E6F8B3E001A16FA /* CityExplorerAppTests */,
 				8C34D9F72E6F8B3C001A16FA /* Products */,
-				8C34DA202E70EB29001A16FA /* Shared */,
-				8C34DA302E70F975001A16FA /* Resources */,
-				8C124BF72E784DC600CE51F0 /* DesignSystem */,
-				8C8C649D2E7AD9B5006F2928 /* Screens */,
 			);
 			sourceTree = "<group>";
 		};
@@ -110,11 +86,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8C124BF72E784DC600CE51F0 /* DesignSystem */,
-				8C34D9F82E6F8B3C001A16FA /* App */,
-				8C34DA202E70EB29001A16FA /* Shared */,
-				8C34DA302E70F975001A16FA /* Resources */,
-				8C8C649D2E7AD9B5006F2928 /* Screens */,
+				8C34D9F82E6F8B3C001A16FA /* CityExplorerApp */,
 			);
 			name = "CityExplorerApp";
 			packageProductDependencies = (
@@ -137,7 +109,7 @@
 				8C34DA052E6F8B3E001A16FA /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				8C34DA062E6F8B3E001A16FA /* Tests */,
+				8C34DA062E6F8B3E001A16FA /* CityExplorerAppTests */,
 			);
 			name = "CityExplorerAppTests";
 			packageProductDependencies = (
