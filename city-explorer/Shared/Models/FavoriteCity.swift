@@ -1,10 +1,3 @@
-//
-//  FavoriteCity.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 25/9/25.
-//
-
 import Foundation
 
 struct FavoriteCity: Codable, Identifiable, Hashable {

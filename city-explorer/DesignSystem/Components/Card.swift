@@ -1,10 +1,3 @@
-//
-//  Card.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 15/9/25.
-//
-
 import SwiftUI
 
 public struct Card<Content: View>: View {

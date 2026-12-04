@@ -1,11 +1,3 @@
-//
-//  PreviewData.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 24/9/25.
-//
-
-import Foundation
 import MapKit
 
 enum PreviewData {

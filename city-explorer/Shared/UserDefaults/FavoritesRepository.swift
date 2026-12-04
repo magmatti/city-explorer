@@ -1,10 +1,3 @@
-//
-//  FavoritesRepository.swift
-//  city-explorer
-//
-//  Created by Mateusz Wójtowicz on 6/11/25.
-//
-
 import Foundation
 import Combine
 

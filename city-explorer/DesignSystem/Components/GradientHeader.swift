@@ -1,10 +1,3 @@
-//
-//  GradientHeader.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 19/9/25.
-//
-
 import SwiftUI
 
 struct GradientHeader<BottomContent: View>: View {

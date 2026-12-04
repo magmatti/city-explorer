@@ -1,14 +1,8 @@
-//
-//  CityDetailsViewModelTests.swift
-//  final-taskTests
-//
-//  Created by Mateusz Wójtowicz on 29/9/25.
-//
-
 import XCTest
 import Combine
-@testable import final_task
+@testable import city_explorer
 
+@MainActor
 final class CityDetailsViewModelTests: XCTestCase {
 
     var service: FakeGeoDBService!
@@ -28,7 +22,7 @@ final class CityDetailsViewModelTests: XCTestCase {
             population: 1790000,
             timezone: "Europe/Warsaw"
         )
-        vm = CityDetailsViewModel(cityId: "mock:PL:Warsaw", api: service)
+        vm = CityDetailsViewModel(cityId: "mock:PL:Warsaw", api: service, repo: FavoritesRepoPreviewMock())
     }
 
     override func tearDown() {

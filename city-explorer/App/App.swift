@@ -1,10 +1,3 @@
-//
-//  final_taskApp.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 9/9/25.
-//
-
 import SwiftUI
 
 @main
