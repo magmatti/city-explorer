@@ -1,13 +1,6 @@
-//
-//  FakeGeoDBService.swift
-//  final-taskTests
-//
-//  Created by Mateusz Wójtowicz on 29/9/25.
-//
-
 import Foundation
 import Combine
-@testable import final_task
+@testable import city_explorer
 
 final class FakeGeoDBService: GeoDBService {
 

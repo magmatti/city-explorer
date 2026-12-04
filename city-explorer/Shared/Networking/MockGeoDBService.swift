@@ -1,10 +1,3 @@
-//
-//  MockGeoDBService.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 18/9/25.
-//
-
 import Foundation
 import Combine
 

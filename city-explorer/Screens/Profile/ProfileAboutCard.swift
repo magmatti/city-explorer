@@ -1,10 +1,3 @@
-//
-//  ProfileAboutCard.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 10/9/25.
-//
-
 import SwiftUI
 
 struct ProfileAboutCard: View {

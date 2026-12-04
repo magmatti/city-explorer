@@ -1,13 +1,7 @@
-//
-//  CitiesViewModelTests.swift
-//  final-taskTests
-//
-//  Created by Mateusz Wójtowicz on 29/9/25.
-//
-
 import XCTest
-@testable import final_task
+@testable import city_explorer
 
+@MainActor
 final class CitiesViewModelTests: XCTestCase {
 
     var service: FakeGeoDBService!
@@ -61,7 +55,7 @@ final class CitiesViewModelTests: XCTestCase {
         ]
         
         let country = Country(countryCode: "PL", name: "Poland", flagEmoji: "🇵🇱")
-        vm = CitiesViewModel(country: country, api: service)
+        vm = CitiesViewModel(country: country, api: service, repo: FavoritesRepoPreviewMock())
     }
 
     private func awaitNextItemsUpdate(_ action: () -> Void) {

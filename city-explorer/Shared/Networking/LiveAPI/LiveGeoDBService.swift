@@ -1,10 +1,3 @@
-//
-//  LiveGeoDBService.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 27/9/25.
-//
-
 import Foundation
 import Combine
 

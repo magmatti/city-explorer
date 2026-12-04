@@ -1,11 +1,3 @@
-//
-//  CountriesViewModel.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 19/9/25.
-//
-
-import Foundation
 import Combine
 
 final class CountriesViewModel: ObservableObject {

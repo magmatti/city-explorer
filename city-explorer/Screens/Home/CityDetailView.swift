@@ -1,10 +1,3 @@
-//
-//  CityDetailsFromIDView.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 27/9/25.
-//
-
 import SwiftUI
 import MapKit
 

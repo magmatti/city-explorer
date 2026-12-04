@@ -1,10 +1,3 @@
-//
-//  ProfileQuickInfoItem.swift
-//  city-explorer
-//
-//  Created by Mateusz Wójtowicz on 24/10/25.
-//
-
 import Foundation
 
 struct ProfileQuickInfoItem: Identifiable, Hashable {

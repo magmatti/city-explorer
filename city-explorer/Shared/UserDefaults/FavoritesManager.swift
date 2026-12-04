@@ -1,10 +1,3 @@
-//
-//  FavoritesManager.swift
-//  final-task
-//
-//  Created by Mateusz Wójtowicz on 25/9/25.
-//
-
 import Foundation
 
 final class FavoritesManager: ObservableObject {

@@ -1,12 +1,5 @@
-//
-//  CountriesViewModelTests.swift
-//  final-taskTests
-//
-//  Created by Mateusz Wójtowicz on 29/9/25.
-//
-
 import XCTest
-@testable import final_task
+@testable import city_explorer
 
 final class CountriesViewModelTests: XCTestCase {
 
