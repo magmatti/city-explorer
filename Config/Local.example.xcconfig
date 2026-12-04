@@ -1,0 +1,6 @@
+// Copy this file to Local.xcconfig (same folder) and fill in your values.
+// Local.xcconfig is gitignored, so personal settings never reach the repo.
+
+// Your Apple Developer Team ID, needed to run on a physical device.
+// Find it in Xcode > Settings > Accounts, or at developer.apple.com > Membership.
+DEVELOPMENT_TEAM =
