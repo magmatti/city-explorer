@@ -2,10 +2,11 @@ import Foundation
 import XCTest
 @testable import CityExplorerApp
 
-final class FavoritesManagerTests: XCTestCase {
+@MainActor
+final class FavoritesRepositoryTests: XCTestCase {
     
     var defaults: UserDefaults!
-    var manager: FavoritesManager!
+    var repo: FavoritesRepositoryImpl!
     var suiteName: String!
     
     override func setUp() {
@@ -14,11 +15,11 @@ final class FavoritesManagerTests: XCTestCase {
         suiteName = "FavoritesTests-\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suiteName)!
         defaults.removePersistentDomain(forName: suiteName)
-        manager = FavoritesManager(defaults: defaults)
+        repo = FavoritesRepositoryImpl(defaults: defaults)
     }
     
     override func tearDown() {
-        manager = nil
+        repo = nil
         if let suiteName = suiteName {
             defaults.removePersistentDomain(forName: suiteName)
         }
@@ -36,15 +37,15 @@ final class FavoritesManagerTests: XCTestCase {
             regionName: ""
         )
 
-        XCTAssertFalse(manager.isFavorite(id: fav.id))
+        XCTAssertFalse(repo.isFavorite(id: fav.id))
 
-        manager.toggle(fav)
-        XCTAssertTrue(manager.isFavorite(id: fav.id))
-        XCTAssertEqual(manager.items.count, 1)
+        repo.toggle(fav)
+        XCTAssertTrue(repo.isFavorite(id: fav.id))
+        XCTAssertEqual(repo.items.count, 1)
 
-        manager.toggle(fav)
-        XCTAssertFalse(manager.isFavorite(id: fav.id))
-        XCTAssertEqual(manager.items.count, 0)
+        repo.toggle(fav)
+        XCTAssertFalse(repo.isFavorite(id: fav.id))
+        XCTAssertEqual(repo.items.count, 0)
     }
 
     func testMergeDetailsUpdatesExistingFavorite() {
@@ -55,10 +56,10 @@ final class FavoritesManagerTests: XCTestCase {
             regionCode: "",
             regionName: ""
         )
-        manager.toggle(fav)
-        XCTAssertNotNil(manager.items.first)
+        repo.toggle(fav)
+        XCTAssertNotNil(repo.items.first)
 
-        manager.mergeDetails(
+        repo.mergeDetails(
             id: fav.id,
             latitude: 52.2297,
             longitude: 21.0122,
@@ -66,7 +67,7 @@ final class FavoritesManagerTests: XCTestCase {
             timezone: "Europe/Warsaw"
         )
 
-        let updated = manager.items.first(where: { $0.id == fav.id })!
+        let updated = repo.items.first(where: { $0.id == fav.id })!
         XCTAssertEqual(updated.latitude!, 52.2297, accuracy: 0.0001)
         XCTAssertEqual(updated.longitude!, 21.0122, accuracy: 0.0001)
         XCTAssertEqual(updated.population, 1790000)
@@ -82,9 +83,9 @@ final class FavoritesManagerTests: XCTestCase {
             regionName: ""
         )
         
-        manager.toggle(fav)
+        repo.toggle(fav)
 
-        let again = FavoritesManager(defaults: defaults)
+        let again = FavoritesRepositoryImpl(defaults: defaults)
         XCTAssertTrue(again.isFavorite(id: fav.id))
         XCTAssertEqual(again.items.count, 1)
     }
