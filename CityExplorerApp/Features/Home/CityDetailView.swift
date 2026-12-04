@@ -28,11 +28,6 @@ struct CityDetailView: View {
         return name
     }
 
-    private var hasValidCoords: Bool {
-        guard let c = vm.city else { return false }
-        return c.latitude != 0 || c.longitude != 0
-    }
-    
     private var baseFavorite: FavoriteCity {
         FavoriteCity(
             id: vm.city?.id ?? cityId,

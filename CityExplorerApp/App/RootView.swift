@@ -5,9 +5,6 @@ struct RootView: View {
     enum Tab: Hashable { case home, favorites, profile }
     
     @State private var selection: Tab = .home
-    @State private var homePath = NavigationPath()
-    @State private var favoritesPath = NavigationPath()
-    @State private var profilePath = NavigationPath()
     
     let repo: FavoritesRepository
     
@@ -15,7 +12,7 @@ struct RootView: View {
         TabView(selection: $selection) {
             
             // HOME
-            NavigationStack(path: $homePath) {
+            NavigationStack {
                 CountriesView(repo: repo)
                     .navigationTitle("Home")
                     .toolbarTitleDisplayMode(.inline)
@@ -24,7 +21,7 @@ struct RootView: View {
             .tag(Tab.home)
             
             // FAVORITES
-            NavigationStack(path: $favoritesPath) {
+            NavigationStack {
                 FavoritesView(repo: repo)
                     .navigationTitle("Favorites")
                     .toolbarTitleDisplayMode(.inline)
@@ -33,7 +30,7 @@ struct RootView: View {
             .tag(Tab.favorites)
             
             // PROFILE
-            NavigationStack(path: $profilePath) {
+            NavigationStack {
                 ProfileView()
                     .navigationTitle("Profile")
                     .toolbarTitleDisplayMode(.inline)
