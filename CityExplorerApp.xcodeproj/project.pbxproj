@@ -17,8 +17,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		8C34D9F62E6F8B3C001A16FA /* CityExplorerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CityExplorerApp.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8C34DA032E6F8B3E001A16FA /* CityExplorerAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "CityExplorerAppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C34D9F62E6F8B3C001A16FA /* CityExplorerApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CityExplorerApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C34DA032E6F8B3E001A16FA /* CityExplorerAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CityExplorerAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -94,7 +94,7 @@
 			fileSystemSynchronizedGroups = (
 				8C34D9F82E6F8B3C001A16FA /* CityExplorerApp */,
 			);
-			name = "CityExplorerApp";
+			name = CityExplorerApp;
 			packageProductDependencies = (
 			);
 			productName = CityExplorerApp;
@@ -117,7 +117,7 @@
 			fileSystemSynchronizedGroups = (
 				8C34DA062E6F8B3E001A16FA /* CityExplorerAppTests */,
 			);
-			name = "CityExplorerAppTests";
+			name = CityExplorerAppTests;
 			packageProductDependencies = (
 			);
 			productName = CityExplorerAppTests;

@@ -24,7 +24,7 @@ final class LiveGeoDBService: GeoDBService {
     private let detailGate = RequestGate(minInterval: 2.0)
     private var detailCache: [String: City] = [:]
     
-    // generating flag emoji that are used in CountriesView
+    // generating flag emoji that are used in HomeView
     private static func generateflagEmoji(from countryCode: String) -> String? {
         let code = countryCode.uppercased()
         guard code.count == 2 else { return nil }

@@ -13,7 +13,7 @@ struct RootView: View {
             
             // HOME
             NavigationStack {
-                CountriesView(repo: repo)
+                HomeView(repo: repo)
                     .navigationTitle("Home")
                     .toolbarTitleDisplayMode(.inline)
             }
