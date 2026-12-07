@@ -6,6 +6,7 @@ struct RootView: View {
     
     @State private var selection: Tab = .home
     
+    let api: GeoDBService
     let repo: FavoritesRepository
     
     var body: some View {
@@ -13,7 +14,7 @@ struct RootView: View {
             
             // HOME
             NavigationStack {
-                HomeView(repo: repo)
+                HomeView(api: api, repo: repo)
                     .navigationTitle("Home")
                     .toolbarTitleDisplayMode(.inline)
             }
@@ -22,7 +23,7 @@ struct RootView: View {
             
             // FAVORITES
             NavigationStack {
-                FavoritesView(repo: repo)
+                FavoritesView(api: api, repo: repo)
                     .navigationTitle("Favorites")
                     .toolbarTitleDisplayMode(.inline)
             }
@@ -43,5 +44,5 @@ struct RootView: View {
 }
 
 #Preview {
-    RootView(repo: FavoritesRepoPreviewMock())
+    RootView(api: MockGeoDBService(), repo: FavoritesRepoPreviewMock())
 }

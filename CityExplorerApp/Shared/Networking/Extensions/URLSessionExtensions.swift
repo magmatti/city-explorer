@@ -17,14 +17,10 @@ extension URLSession {
 
     func dec<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
         let req = GeoDBAPI.request(path: path, query: query)
-        do {
-            let (data, resp) = try await data(for: req)
-            guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-                throw URLError(.badServerResponse)
-            }
-            return try JSONDecoder().decode(T.self, from: data)
-        } catch {
-            throw error
+        let (data, resp) = try await data(for: req)
+        guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw URLError(.badServerResponse)
         }
+        return try JSONDecoder().decode(T.self, from: data)
     }
 }

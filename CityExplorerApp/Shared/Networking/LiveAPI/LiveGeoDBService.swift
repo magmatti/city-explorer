@@ -9,20 +9,28 @@ private actor RequestGate {
     
     func wait() async {
         let now = Date()
-        let delta = now.timeIntervalSince(lastFire)
-        if delta < minInterval {
-            let ns = UInt64((minInterval - delta) * 1_000_000_000)
-            try? await Task.sleep(nanoseconds: ns)
+        let slot = max(now, lastFire.addingTimeInterval(minInterval))
+        lastFire = slot
+        let delay = slot.timeIntervalSince(now)
+        if delay > 0 {
+            try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
         }
-        lastFire = Date()
     }
+}
+
+private actor DetailCache {
+    
+    private var items: [String: City] = [:]
+    
+    func get(_ id: String) -> City? { items[id] }
+    func set(_ city: City, for id: String) { items[id] = city }
 }
 
 final class LiveGeoDBService: GeoDBService {
     
     private let session = URLSession.shared
     private let detailGate = RequestGate(minInterval: 2.0)
-    private var detailCache: [String: City] = [:]
+    private let detailCache = DetailCache()
     
     // generating flag emoji that are used in HomeView
     private static func generateflagEmoji(from countryCode: String) -> String? {
@@ -113,12 +121,13 @@ final class LiveGeoDBService: GeoDBService {
     }
     
     func getCityDetails(by id: String) -> AnyPublisher<City, Never> {
-        if let cached = detailCache[id] {
-            return Just(cached).receive(on: RunLoop.main).eraseToAnyPublisher()
-        }
-
-        return Future<City, Never> { promise in
+        Future<City, Never> { promise in
             Task {
+                if let cached = await self.detailCache.get(id) {
+                    promise(.success(cached))
+                    return
+                }
+
                 func makeCity(from det: PlaceDetailDTO) -> City {
                     City(
                         id: String(det.id ?? Int(id) ?? 0),
@@ -137,7 +146,7 @@ final class LiveGeoDBService: GeoDBService {
                     let wrapped: GeoDBObject<PlaceDetailDTO> =
                         try await self.session.dec("geo/places/\(id)")
                     let city = makeCity(from: wrapped.data)
-                    self.detailCache[id] = city
+                    await self.detailCache.set(city, for: id)
                     return city
                 }
 

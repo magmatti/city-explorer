@@ -3,9 +3,11 @@ import SwiftUI
 struct FavoritesView: View {
 
     @StateObject private var vm: FavoritesViewModel
+    private let api: GeoDBService
     private let repo: FavoritesRepository
     
-    init(repo: FavoritesRepository) {
+    init(api: GeoDBService, repo: FavoritesRepository) {
+        self.api = api
         self.repo = repo
         _vm = StateObject(wrappedValue: FavoritesViewModel(repo: repo))
     }
@@ -38,7 +40,7 @@ struct FavoritesView: View {
                                 cityId: f.id,
                                 displayName: f.name,
                                 countryCode: f.countryCode,
-                                api: LiveGeoDBService(),
+                                api: api,
                                 repo: repo
                             )
                         } label: {
@@ -78,6 +80,7 @@ struct FavoritesView: View {
 
 #Preview {
     FavoritesView(
+        api: MockGeoDBService(),
         repo: FavoritesRepoPreviewMock()
     )
 }

@@ -41,6 +41,7 @@ struct CityDetailView: View {
     var body: some View {
         VStack(spacing: 12) {
             GradientHeader(title: headerTitle, subtitle: countryCode)
+                .padding(.horizontal)
 
             Group {
                 if vm.isLoading {

@@ -3,14 +3,18 @@ import SwiftUI
 struct CountryCitiesView: View {
     
     @StateObject var vm: CitiesViewModel
+    
+    private let api: GeoDBService
 
     init(country: Country, api: GeoDBService, repo: FavoritesRepository) {
+        self.api = api
         _vm = StateObject(wrappedValue: CitiesViewModel(country: country, api: api, repo: repo))
     }
 
     var body: some View {
         VStack(spacing: 12) {
             GradientHeader(title: vm.country.name, subtitle: vm.country.countryCode)
+                .padding(.horizontal)
 
             HStack {
                 TextField("Search city…", text: $vm.query)
@@ -37,7 +41,7 @@ struct CountryCitiesView: View {
                                 cityId: city.id,
                                 displayName: city.name,
                                 countryCode: vm.country.countryCode,
-                                api: LiveGeoDBService(),
+                                api: api,
                                 repo: vm.favoritesRepo
                             )
                         } label: {

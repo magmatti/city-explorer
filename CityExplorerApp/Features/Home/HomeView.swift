@@ -2,9 +2,16 @@ import SwiftUI
 
 struct HomeView: View {
     
-    @StateObject private var vm = CountriesViewModel(api: LiveGeoDBService())
+    @StateObject private var vm: CountriesViewModel
     
-    let repo: FavoritesRepository
+    private let api: GeoDBService
+    private let repo: FavoritesRepository
+    
+    init(api: GeoDBService, repo: FavoritesRepository) {
+        self.api = api
+        self.repo = repo
+        _vm = StateObject(wrappedValue: CountriesViewModel(api: api))
+    }
     
     var body: some View {
         VStack(spacing: 12) {
@@ -38,7 +45,7 @@ struct HomeView: View {
                     NavigationLink {
                         CountryCitiesView(
                             country: country,
-                            api: LiveGeoDBService(),
+                            api: api,
                             repo: repo
                         )
                     } label: {
@@ -76,6 +83,7 @@ struct HomeView: View {
 #Preview {
     NavigationStack {
         HomeView(
+            api: MockGeoDBService(),
             repo: FavoritesRepoPreviewMock()
         )
     }
