@@ -1,3 +1,4 @@
+import Foundation
 import Combine
 
 @MainActor
@@ -14,6 +15,8 @@ final class CitiesViewModel: ObservableObject {
     let country: Country
     private let api: GeoDBService
     private var bag = Set<AnyCancellable>()
+    private var currentLoad: AnyCancellable?
+    private let pageChanges = PassthroughSubject<Void, Never>()
     
     private let repo: FavoritesRepository
 
@@ -29,12 +32,17 @@ final class CitiesViewModel: ObservableObject {
             }
             .store(in: &bag)
         
+        pageChanges
+            .debounce(for: .milliseconds(400), scheduler: DispatchQueue.main)
+            .sink { [weak self] in self?.reload() }
+            .store(in: &bag)
+        
         reload()
     }
 
     func reload() {
         isLoading = true
-        api.fetchCountryCities(
+        currentLoad = api.fetchCountryCities(
             countryCode: country.countryCode,
             limit: limit,
             offset: offset,
@@ -45,18 +53,19 @@ final class CitiesViewModel: ObservableObject {
             self?.total = result.total
             self?.isLoading = false
         }
-        .store(in: &bag)
     }
 
     func nextPage() {
         guard offset + limit < total else { return }
-        offset += limit;
-        reload()
+        offset += limit
+        isLoading = true
+        pageChanges.send()
     }
     
     func prevPage() {
         offset = max(0, offset - limit)
-        reload()
+        isLoading = true
+        pageChanges.send()
     }
     
     func isFavorite(id: String) -> Bool {

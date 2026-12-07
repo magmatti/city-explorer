@@ -1,3 +1,4 @@
+import Foundation
 import Combine
 
 final class CountriesViewModel: ObservableObject {
@@ -12,15 +13,23 @@ final class CountriesViewModel: ObservableObject {
     
     private let api: GeoDBService
     private var bag = Set<AnyCancellable>()
+    private var currentLoad: AnyCancellable?
+    private let pageChanges = PassthroughSubject<Void, Never>()
     
     init(api: GeoDBService) {
         self.api = api
+        
+        pageChanges
+            .debounce(for: .milliseconds(400), scheduler: DispatchQueue.main)
+            .sink { [weak self] in self?.reload() }
+            .store(in: &bag)
+        
         reload()
     }
     
     func reload() {
         isLoading = true
-        api.fetchCountries(
+        currentLoad = api.fetchCountries(
             limit: limit,
             offset: offset,
             query: query,
@@ -30,17 +39,19 @@ final class CountriesViewModel: ObservableObject {
             self?.items = result.items
             self?.total = result.total
             self?.isLoading = false
-        }.store(in: &bag)
+        }
     }
     
     func nextPage() {
         guard offset + limit < total else { return }
         offset += limit
-        reload()
+        isLoading = true
+        pageChanges.send()
     }
     
     func prevPage() {
         offset = max(0, offset - limit)
-        reload()
+        isLoading = true
+        pageChanges.send()
     }
 }
