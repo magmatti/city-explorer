@@ -5,5 +5,5 @@ struct ProfileQuickInfoItem: Identifiable, Hashable {
     let icon: String
     let title: String
     let value: String
-    var link: URL? = nil
+    var link: URL?
 }

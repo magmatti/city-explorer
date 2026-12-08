@@ -5,7 +5,7 @@ import XCTest
 final class CitiesViewModelTests: XCTestCase {
 
     var service: FakeGeoDBService!
-    var vm: CitiesViewModel!
+    var viewModel: CitiesViewModel!
 
     override func setUp() {
         super.setUp()
@@ -55,13 +55,13 @@ final class CitiesViewModelTests: XCTestCase {
         ]
         
         let country = Country(countryCode: "PL", name: "Poland", flagEmoji: "🇵🇱")
-        vm = CitiesViewModel(country: country, api: service, repo: FavoritesRepoPreviewMock())
+        viewModel = CitiesViewModel(country: country, api: service, repo: FavoritesRepoPreviewMock())
     }
 
     private func awaitNextItemsUpdate(_ action: () -> Void) {
         let exp = expectation(description: "items updated")
         var token: Any?
-        token = vm.$items.dropFirst().first().sink { _ in
+        token = viewModel.$items.dropFirst().first().sink { _ in
             exp.fulfill()
             _ = token
         }
@@ -70,49 +70,49 @@ final class CitiesViewModelTests: XCTestCase {
     }
 
     func testInitialLoadLoadsFirstPage() {
-        vm.limit = 2
-        awaitNextItemsUpdate { vm.reload() }
-        XCTAssertEqual(vm.items.count, 2)
-        XCTAssertEqual(vm.total, 4)
-        XCTAssertEqual(vm.items.first?.name, "Warsaw")
+        viewModel.limit = 2
+        awaitNextItemsUpdate { viewModel.reload() }
+        XCTAssertEqual(viewModel.items.count, 2)
+        XCTAssertEqual(viewModel.total, 4)
+        XCTAssertEqual(viewModel.items.first?.name, "Warsaw")
     }
 
     func testPaginationNextPrev() {
-        vm.limit = 2
-        awaitNextItemsUpdate { vm.reload() }
-        XCTAssertEqual(vm.items.map(\.name), ["Warsaw", "Kraków"])
+        viewModel.limit = 2
+        awaitNextItemsUpdate { viewModel.reload() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Warsaw", "Kraków"])
 
-        awaitNextItemsUpdate { vm.nextPage() }
-        XCTAssertEqual(vm.items.map(\.name), ["Gdańsk", "Lublin"])
+        awaitNextItemsUpdate { viewModel.nextPage() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Gdańsk", "Lublin"])
 
-        awaitNextItemsUpdate { vm.prevPage() }
-        XCTAssertEqual(vm.items.map(\.name), ["Warsaw", "Kraków"])
+        awaitNextItemsUpdate { viewModel.prevPage() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Warsaw", "Kraków"])
     }
 
     func testSearchFilters() {
-        vm.limit = 10
-        vm.query = "kra"
-        awaitNextItemsUpdate { vm.reload() }
-        XCTAssertEqual(vm.items.map(\.name), ["Kraków"])
-        XCTAssertEqual(vm.total, 1)
+        viewModel.limit = 10
+        viewModel.query = "kra"
+        awaitNextItemsUpdate { viewModel.reload() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Kraków"])
+        XCTAssertEqual(viewModel.total, 1)
     }
 
     func testFailedPageKeepsCurrentPage() {
-        vm.limit = 2
-        awaitNextItemsUpdate { vm.reload() }
+        viewModel.limit = 2
+        awaitNextItemsUpdate { viewModel.reload() }
 
         service.shouldFail = true
         let exp = expectation(description: "load failed")
         var token: Any?
-        token = vm.$loadFailed.dropFirst().first(where: { $0 }).sink { _ in
+        token = viewModel.$loadFailed.dropFirst().first(where: { $0 }).sink { _ in
             exp.fulfill()
             _ = token
         }
-        vm.nextPage()
+        viewModel.nextPage()
         wait(for: [exp], timeout: 2.0)
 
-        XCTAssertEqual(vm.items.map(\.name), ["Warsaw", "Kraków"])
-        XCTAssertEqual(vm.offset, 0)
-        XCTAssertFalse(vm.isLoading)
+        XCTAssertEqual(viewModel.items.map(\.name), ["Warsaw", "Kraków"])
+        XCTAssertEqual(viewModel.offset, 0)
+        XCTAssertFalse(viewModel.isLoading)
     }
 }

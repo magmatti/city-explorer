@@ -3,7 +3,7 @@ import MapKit
 
 struct CityDetailView: View {
 
-    @StateObject private var vm: CityDetailsViewModel
+    @StateObject private var viewModel: CityDetailsViewModel
 
     private let fallbackName: String
     private let countryCode: String
@@ -18,7 +18,7 @@ struct CityDetailView: View {
         api: GeoDBService,
         repo: FavoritesRepository
     ) {
-        _vm = StateObject(wrappedValue: CityDetailsViewModel(cityId: cityId, api: api, repo: repo))
+        _viewModel = StateObject(wrappedValue: CityDetailsViewModel(cityId: cityId, api: api, repo: repo))
         self.fallbackName = displayName
         self.countryCode = countryCode
         self.region = region
@@ -26,17 +26,17 @@ struct CityDetailView: View {
     }
 
     private var headerTitle: String {
-        let name = vm.city?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let name = viewModel.city?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if name.isEmpty { return fallbackName }
         return name
     }
 
     private var baseFavorite: FavoriteCity {
         FavoriteCity(
-            id: vm.city?.id ?? cityId,
+            id: viewModel.city?.id ?? cityId,
             name: headerTitle,
             countryCode: countryCode,
-            region: vm.city?.region ?? region
+            region: viewModel.city?.region ?? region
         )
     }
 
@@ -46,12 +46,12 @@ struct CityDetailView: View {
                 .padding(.horizontal)
 
             Group {
-                if vm.isLoading {
+                if viewModel.isLoading {
                     RoundedRectangle(cornerRadius: 16)
                         .fill(Color(.secondarySystemGroupedBackground))
                         .frame(height: 240)
                         .overlay(ProgressView())
-                } else if let city = vm.city, (city.latitude != 0 || city.longitude != 0) {
+                } else if let city = viewModel.city, city.latitude != 0 || city.longitude != 0 {
                     Map(initialPosition: .region(
                         MKCoordinateRegion(
                             center: CLLocationCoordinate2D(latitude: city.latitude, longitude: city.longitude),
@@ -70,21 +70,21 @@ struct CityDetailView: View {
             .padding(.horizontal)
             
             List {
-                if vm.isLoading {
+                if viewModel.isLoading {
                     Section("Details") {
                         ProgressView("Loading…")
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.vertical, 12)
                     }
-                } else if let city = vm.city {
+                } else if let city = viewModel.city {
                     Section("Details") {
                         LabeledContent("Population", value: city.population.map { "\($0)" } ?? "—")
                         LabeledContent("Timezone", value: city.timezone ?? "—")
                         LabeledContent("Coords", value: String(format: "%.4f, %.4f", city.latitude, city.longitude))
                     }
-                } else if vm.loadFailed {
+                } else if viewModel.loadFailed {
                     Section("Details") {
-                        LoadErrorView { vm.load() }
+                        LoadErrorView { viewModel.load() }
                     }
                 }
             }
@@ -96,30 +96,30 @@ struct CityDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    vm.toggleFavorite(baseFavorite)
-                    if let c = vm.city {
-                        vm.mergeFavoriteDetails(
+                    viewModel.toggleFavorite(baseFavorite)
+                    if let city = viewModel.city {
+                        viewModel.mergeFavoriteDetails(
                             id: baseFavorite.id,
-                            latitude: c.latitude,
-                            longitude: c.longitude,
-                            population: c.population,
-                            timezone: c.timezone
+                            latitude: city.latitude,
+                            longitude: city.longitude,
+                            population: city.population,
+                            timezone: city.timezone
                         )
                     }
                 } label: {
-                    Image(systemName: vm.isFavorite(baseFavorite.id) ? "heart.fill" : "heart")
-                           .accessibilityLabel(vm.isFavorite(baseFavorite.id)
+                    Image(systemName: viewModel.isFavorite(baseFavorite.id) ? "heart.fill" : "heart")
+                           .accessibilityLabel(viewModel.isFavorite(baseFavorite.id)
                                                ? "Remove from favorites"
                                                : "Add to favorites")
                 }
             }
         }
-        .onChange(of: vm.city) { _, newValue in
-            guard let c = newValue else { return }
-            vm.mergeFavoriteDetails(
+        .onChange(of: viewModel.city) { _, newValue in
+            guard let city = newValue else { return }
+            viewModel.mergeFavoriteDetails(
                 id: baseFavorite.id,
-                latitude: c.latitude, longitude: c.longitude,
-                population: c.population, timezone: c.timezone
+                latitude: city.latitude, longitude: city.longitude,
+                population: city.population, timezone: city.timezone
             )
         }
     }

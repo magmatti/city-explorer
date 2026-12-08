@@ -4,26 +4,30 @@ import Combine
 @MainActor
 final class FavoritesRepoPreviewMock: FavoritesRepository {
     
-    @Published var _items: [FavoriteCity]
+    @Published private var storage: [FavoriteCity]
     
     init(items: [FavoriteCity] = []) {
-        _items = items
+        storage = items
     }
     
-    var items: [FavoriteCity] { _items }
+    var items: [FavoriteCity] { storage }
     
-    var itemsPublisher: AnyPublisher<[FavoriteCity], Never> { $_items.eraseToAnyPublisher() }
+    var itemsPublisher: AnyPublisher<[FavoriteCity], Never> { $storage.eraseToAnyPublisher() }
 
     func isFavorite(id: String) -> Bool {
-        _items.contains { $0.id == id }
+        storage.contains { $0.id == id }
     }
     
-    func toggle(_ f: FavoriteCity) {
-        if let i = _items.firstIndex(where: { $0.id == f.id }) { _items.remove(at: i) } else { _items.append(f) }
+    func toggle(_ favorite: FavoriteCity) {
+        if let i = storage.firstIndex(where: { $0.id == favorite.id }) {
+            storage.remove(at: i)
+        } else {
+            storage.append(favorite)
+        }
     }
     
     func remove(at offsets: IndexSet) {
-        _items.remove(atOffsets: offsets)
+        storage.remove(atOffsets: offsets)
     }
     
     func mergeDetails(id: String, latitude: Double?, longitude: Double?, population: Int?, timezone: String?) {}

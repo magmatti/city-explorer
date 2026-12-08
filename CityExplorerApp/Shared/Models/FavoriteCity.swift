@@ -5,9 +5,9 @@ struct FavoriteCity: Codable, Identifiable, Hashable {
     let name: String
     let countryCode: String
     let region: String?
-    var latitude: Double? = nil
-    var longitude: Double? = nil
-    var population: Int? = nil
-    var timezone: String? = nil
+    var latitude: Double?
+    var longitude: Double?
+    var population: Int?
+    var timezone: String?
     var addedAt: Date = Date()
 }

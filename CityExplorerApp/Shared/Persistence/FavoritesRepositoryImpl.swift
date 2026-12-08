@@ -23,11 +23,11 @@ final class FavoritesRepositoryImpl: FavoritesRepository {
         storage.contains { $0.id == id }
     }
     
-    func toggle(_ f: FavoriteCity) {
-        if let i = storage.firstIndex(where: { $0.id == f.id}) {
+    func toggle(_ favorite: FavoriteCity) {
+        if let i = storage.firstIndex(where: { $0.id == favorite.id }) {
             storage.remove(at: i)
         } else {
-            storage.append(f)
+            storage.append(favorite)
         }
         persist()
     }
@@ -43,12 +43,12 @@ final class FavoritesRepositoryImpl: FavoritesRepository {
         population: Int?, timezone: String?
     ) {
         guard let i = storage.firstIndex(where: { $0.id == id }) else { return }
-        var f = storage[i]
-        f.latitude = latitude ?? f.latitude
-        f.longitude = longitude ?? f.longitude
-        f.population = population ?? f.population
-        f.timezone  = timezone  ?? f.timezone
-        storage[i] = f
+        var favorite = storage[i]
+        favorite.latitude = latitude ?? favorite.latitude
+        favorite.longitude = longitude ?? favorite.longitude
+        favorite.population = population ?? favorite.population
+        favorite.timezone = timezone ?? favorite.timezone
+        storage[i] = favorite
         persist()
     }
     

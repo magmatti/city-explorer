@@ -6,7 +6,7 @@ protocol FavoritesRepository: AnyObject {
     var items: [FavoriteCity] { get }
     var itemsPublisher: AnyPublisher<[FavoriteCity], Never> { get }
     func isFavorite(id: String) -> Bool
-    func toggle(_ f: FavoriteCity)
+    func toggle(_ favorite: FavoriteCity)
     func remove(at offsets: IndexSet)
     func mergeDetails(
         id: String,

@@ -21,10 +21,10 @@ final class FakeGeoDBService: GeoDBService {
     func fetchCountries(
         limit: Int, offset: Int, query: String?, sortAsc: Bool
     ) -> AnyPublisher<(items: [Country], total: Int), Error> {
-        let filtered = countries.filter { c in
-            guard let q = query, !q.isEmpty else { return true }
-            return c.name.localizedCaseInsensitiveContains(q) ||
-                   c.countryCode.localizedCaseInsensitiveContains(q)
+        let filtered = countries.filter { country in
+            guard let query, !query.isEmpty else { return true }
+            return country.name.localizedCaseInsensitiveContains(query) ||
+                   country.countryCode.localizedCaseInsensitiveContains(query)
         }
         let sorted = filtered.sorted { sortAsc ? ($0.name < $1.name) : ($0.name > $1.name) }
         let start = max(0, min(offset, sorted.count))
@@ -36,13 +36,13 @@ final class FakeGeoDBService: GeoDBService {
     func fetchCountryCities(
         countryCode: String, limit: Int, offset: Int, query: String?
     ) -> AnyPublisher<(items: [City], total: Int), Error> {
-        let filtered = cities.filter { $0.countryCode == countryCode }.filter { c in
-            guard let q = query, !q.isEmpty else { return true }
-            return c.name.localizedCaseInsensitiveContains(q)
+        let filtered = cities.filter { $0.countryCode == countryCode }.filter { city in
+            guard let query, !query.isEmpty else { return true }
+            return city.name.localizedCaseInsensitiveContains(query)
         }
         let sorted = filtered.sorted {
-            let lp = $0.population ?? 0, rp = $1.population ?? 0
-            if lp != rp { return lp > rp }
+            let lhsPopulation = $0.population ?? 0, rhsPopulation = $1.population ?? 0
+            if lhsPopulation != rhsPopulation { return lhsPopulation > rhsPopulation }
             return $0.name < $1.name
         }
         let start = max(0, min(offset, sorted.count))

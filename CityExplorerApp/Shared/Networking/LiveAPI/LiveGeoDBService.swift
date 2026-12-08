@@ -60,18 +60,18 @@ final class LiveGeoDBService: GeoDBService {
         query: String?,
         sortAsc: Bool
     ) -> AnyPublisher<(items: [Country], total: Int), Error> {
-        var q: [URLQueryItem] = [
+        var queryItems: [URLQueryItem] = [
             .init(name: "limit", value: String(limit)),
             .init(name: "offset", value: String(offset)),
             .init(name: "sort", value: sortAsc ? "+name" : "-name")
         ]
         
         if let query, !query.isEmpty {
-            q.append(.init(name: "namePrefix", value: query))
+            queryItems.append(.init(name: "namePrefix", value: query))
         }
         
         return publisher {
-            let page: GeoDBPage<CountryDTO> = try await self.send("geo/countries", query: q)
+            let page: GeoDBPage<CountryDTO> = try await self.send("geo/countries", query: queryItems)
             let items = page.data.map { dto in Country(
                 countryCode: dto.code,
                 name: dto.name,
@@ -89,17 +89,17 @@ final class LiveGeoDBService: GeoDBService {
         query: String?
     ) -> AnyPublisher<(items: [City], total: Int), Error> {
         let safeLimit = min(limit, 10)
-        var q: [URLQueryItem] = [
+        var queryItems: [URLQueryItem] = [
             .init(name: "types", value: "CITY"),
             .init(name: "sort", value: "-population"),
             .init(name: "limit", value: String(safeLimit)),
             .init(name: "offset", value: String(offset))
         ]
-        if let query, !query.isEmpty { q.append(.init(name: "namePrefix", value: query)) }
+        if let query, !query.isEmpty { queryItems.append(.init(name: "namePrefix", value: query)) }
         
         return publisher {
             let page: GeoDBPage<CityLiteDTO> =
-                try await self.send("geo/countries/\(countryCode)/places", query: q)
+                try await self.send("geo/countries/\(countryCode)/places", query: queryItems)
             
             let items = page.data.map { lite in
                 City(

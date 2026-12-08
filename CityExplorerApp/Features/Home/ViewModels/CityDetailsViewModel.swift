@@ -15,7 +15,7 @@ final class CityDetailsViewModel: ObservableObject {
     
     private let repo: FavoritesRepository
 
-    init(cityId: String, api: GeoDBService, repo:FavoritesRepository) {
+    init(cityId: String, api: GeoDBService, repo: FavoritesRepository) {
         self.cityId = cityId
         self.api = api
         self.repo = repo
@@ -38,8 +38,8 @@ final class CityDetailsViewModel: ObservableObject {
                 guard let self, case .failure = completion else { return }
                 self.loadFailed = true
                 self.isLoading = false
-            } receiveValue: { [weak self] c in
-                self?.city = c
+            } receiveValue: { [weak self] city in
+                self?.city = city
                 self?.isLoading = false
             }
     }
@@ -48,8 +48,8 @@ final class CityDetailsViewModel: ObservableObject {
         favoriteIds.contains(id)
     }
     
-    func toggleFavorite(_ f: FavoriteCity) {
-        repo.toggle(f)
+    func toggleFavorite(_ favorite: FavoriteCity) {
+        repo.toggle(favorite)
     }
     
    func mergeFavoriteDetails(

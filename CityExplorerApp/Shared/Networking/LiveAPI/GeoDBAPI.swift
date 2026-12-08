@@ -16,12 +16,12 @@ enum GeoDBAPI {
         )!
         
         if !query.isEmpty { comps.queryItems = query }
-        var r = URLRequest(url: comps.url!)
+        var request = URLRequest(url: comps.url!)
         
-        r.setValue(apiKey, forHTTPHeaderField: "X-RapidAPI-Key")
-        r.setValue(base.host, forHTTPHeaderField: "X-RapidAPI-Host")
-        r.timeoutInterval = 30
+        request.setValue(apiKey, forHTTPHeaderField: "X-RapidAPI-Key")
+        request.setValue(base.host, forHTTPHeaderField: "X-RapidAPI-Host")
+        request.timeoutInterval = 30
         
-        return r
+        return request
     }
 }

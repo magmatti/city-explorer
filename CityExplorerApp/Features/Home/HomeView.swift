@@ -2,7 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     
-    @StateObject private var vm: CountriesViewModel
+    @StateObject private var viewModel: CountriesViewModel
     
     private let api: GeoDBService
     private let repo: FavoritesRepository
@@ -10,7 +10,7 @@ struct HomeView: View {
     init(api: GeoDBService, repo: FavoritesRepository) {
         self.api = api
         self.repo = repo
-        _vm = StateObject(wrappedValue: CountriesViewModel(api: api))
+        _viewModel = StateObject(wrappedValue: CountriesViewModel(api: api))
     }
     
     var body: some View {
@@ -22,30 +22,30 @@ struct HomeView: View {
             .padding()
             
             HStack {
-                TextField("Search country or code…", text: $vm.query)
+                TextField("Search country or code…", text: $viewModel.query)
                     .textFieldStyle(.roundedBorder)
-                Button("Search") { vm.offset = 0; vm.reload() }
+                Button("Search") { viewModel.offset = 0; viewModel.reload() }
             }
             .padding(.horizontal)
             
-            Picker("Sort", selection: $vm.sortAsc) {
+            Picker("Sort", selection: $viewModel.sortAsc) {
                 Text("A → Z").tag(true)
                 Text("Z → A").tag(false)
             }
             .pickerStyle(.segmented)
             .padding(.horizontal)
-            .onChange(of: vm.sortAsc) { vm.offset = 0; vm.reload() }
+            .onChange(of: viewModel.sortAsc) { viewModel.offset = 0; viewModel.reload() }
             
-            if vm.isLoading {
+            if viewModel.isLoading {
                 ProgressView("Loading…").padding()
             }
             
-            if vm.loadFailed {
-                LoadErrorView { vm.retry() }
+            if viewModel.loadFailed {
+                LoadErrorView { viewModel.retry() }
             }
             
             List {
-                ForEach(vm.items) { country in
+                ForEach(viewModel.items) { country in
                     NavigationLink {
                         CountryCitiesView(
                             country: country,
@@ -68,13 +68,13 @@ struct HomeView: View {
             .listStyle(.plain)
             
             HStack {
-                Button("Prev") { vm.prevPage() }.disabled(vm.offset == 0)
+                Button("Prev") { viewModel.prevPage() }.disabled(viewModel.offset == 0)
                 Spacer()
-                Text("\(min(vm.offset + vm.limit, vm.total))/\(vm.total)")
+                Text("\(min(viewModel.offset + viewModel.limit, viewModel.total))/\(viewModel.total)")
                     .font(.footnote).foregroundStyle(.secondary)
                 Spacer()
-                Button("Next") { vm.nextPage() }
-                    .disabled(vm.offset + vm.limit >= vm.total)
+                Button("Next") { viewModel.nextPage() }
+                    .disabled(viewModel.offset + viewModel.limit >= viewModel.total)
             }
             .padding(.horizontal)
             .padding(.bottom, 8)

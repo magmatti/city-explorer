@@ -4,7 +4,7 @@ import XCTest
 final class CountriesViewModelTests: XCTestCase {
 
     var service: FakeGeoDBService!
-    var vm: CountriesViewModel!
+    var viewModel: CountriesViewModel!
 
     override func setUp() {
         super.setUp()
@@ -22,16 +22,16 @@ final class CountriesViewModelTests: XCTestCase {
             Country(countryCode: "AU", name: "Australia", flagEmoji: "🇦🇺"),
             Country(countryCode: "BR", name: "Brazil", flagEmoji: "🇧🇷"),
             Country(countryCode: "US", name: "United States", flagEmoji: "🇺🇸"),
-            Country(countryCode: "IN", name: "India", flagEmoji: "🇮🇳"),
+            Country(countryCode: "IN", name: "India", flagEmoji: "🇮🇳")
         ]
         
-        vm = CountriesViewModel(api: service)
+        viewModel = CountriesViewModel(api: service)
     }
 
     private func awaitNextItemsUpdate(_ action: () -> Void, file: StaticString = #file, line: UInt = #line) {
         let exp = expectation(description: "items updated")
         var token: Any?
-        token = vm.$items.dropFirst().first().sink { _ in
+        token = viewModel.$items.dropFirst().first().sink { _ in
             exp.fulfill()
             _ = token
         }
@@ -40,45 +40,45 @@ final class CountriesViewModelTests: XCTestCase {
     }
 
     func testInitialLoadAscending() {
-        vm.limit = 5
-        vm.sortAsc = true
-        awaitNextItemsUpdate { vm.reload() }
+        viewModel.limit = 5
+        viewModel.sortAsc = true
+        awaitNextItemsUpdate { viewModel.reload() }
 
-        XCTAssertEqual(vm.items.map(\.name), ["Australia", "Brazil", "Canada", "France", "Germany"])
-        XCTAssertEqual(vm.total, 12)
+        XCTAssertEqual(viewModel.items.map(\.name), ["Australia", "Brazil", "Canada", "France", "Germany"])
+        XCTAssertEqual(viewModel.total, 12)
     }
 
     func testPaginationNextPrev() {
-        vm.limit = 4
-        vm.sortAsc = true
-        awaitNextItemsUpdate { vm.reload() }
-        XCTAssertEqual(vm.items.map(\.name), ["Australia", "Brazil", "Canada", "France"])
+        viewModel.limit = 4
+        viewModel.sortAsc = true
+        awaitNextItemsUpdate { viewModel.reload() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Australia", "Brazil", "Canada", "France"])
 
-        awaitNextItemsUpdate { vm.nextPage() }
-        XCTAssertEqual(vm.items.map(\.name), ["Germany", "India", "Italy", "Japan"])
+        awaitNextItemsUpdate { viewModel.nextPage() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Germany", "India", "Italy", "Japan"])
 
-        awaitNextItemsUpdate { vm.prevPage() }
-        XCTAssertEqual(vm.items.map(\.name), ["Australia", "Brazil", "Canada", "France"])
+        awaitNextItemsUpdate { viewModel.prevPage() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Australia", "Brazil", "Canada", "France"])
     }
 
     func testSearchByNameOrCode() {
-        vm.limit = 10
-        vm.sortAsc = true
-        vm.query = "pol"
-        awaitNextItemsUpdate { vm.reload() }
-        XCTAssertEqual(vm.items.map(\.name), ["Poland"])
-        XCTAssertEqual(vm.total, 1)
+        viewModel.limit = 10
+        viewModel.sortAsc = true
+        viewModel.query = "pol"
+        awaitNextItemsUpdate { viewModel.reload() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Poland"])
+        XCTAssertEqual(viewModel.total, 1)
 
-        vm.query = "JP"
-        awaitNextItemsUpdate { vm.reload() }
-        XCTAssertEqual(vm.items.map(\.name), ["Japan"])
-        XCTAssertEqual(vm.total, 1)
+        viewModel.query = "JP"
+        awaitNextItemsUpdate { viewModel.reload() }
+        XCTAssertEqual(viewModel.items.map(\.name), ["Japan"])
+        XCTAssertEqual(viewModel.total, 1)
     }
 
     private func awaitLoadFailed(_ action: () -> Void) {
         let exp = expectation(description: "load failed")
         var token: Any?
-        token = vm.$loadFailed.dropFirst().first(where: { $0 }).sink { _ in
+        token = viewModel.$loadFailed.dropFirst().first(where: { $0 }).sink { _ in
             exp.fulfill()
             _ = token
         }
@@ -87,40 +87,40 @@ final class CountriesViewModelTests: XCTestCase {
     }
 
     func testFailedPageKeepsCurrentPage() {
-        vm.limit = 4
-        vm.sortAsc = true
-        awaitNextItemsUpdate { vm.reload() }
+        viewModel.limit = 4
+        viewModel.sortAsc = true
+        awaitNextItemsUpdate { viewModel.reload() }
 
         service.shouldFail = true
-        awaitLoadFailed { vm.nextPage() }
+        awaitLoadFailed { viewModel.nextPage() }
 
-        XCTAssertEqual(vm.items.map(\.name), ["Australia", "Brazil", "Canada", "France"])
-        XCTAssertEqual(vm.offset, 0)
-        XCTAssertEqual(vm.total, 12)
-        XCTAssertFalse(vm.isLoading)
+        XCTAssertEqual(viewModel.items.map(\.name), ["Australia", "Brazil", "Canada", "France"])
+        XCTAssertEqual(viewModel.offset, 0)
+        XCTAssertEqual(viewModel.total, 12)
+        XCTAssertFalse(viewModel.isLoading)
     }
 
     func testRetryLoadsFailedPageAndClearsError() {
-        vm.limit = 4
-        vm.sortAsc = true
-        awaitNextItemsUpdate { vm.reload() }
+        viewModel.limit = 4
+        viewModel.sortAsc = true
+        awaitNextItemsUpdate { viewModel.reload() }
 
         service.shouldFail = true
-        awaitLoadFailed { vm.nextPage() }
+        awaitLoadFailed { viewModel.nextPage() }
 
         service.shouldFail = false
-        awaitNextItemsUpdate { vm.retry() }
+        awaitNextItemsUpdate { viewModel.retry() }
 
-        XCTAssertEqual(vm.items.map(\.name), ["Germany", "India", "Italy", "Japan"])
-        XCTAssertEqual(vm.offset, 4)
-        XCTAssertFalse(vm.loadFailed)
+        XCTAssertEqual(viewModel.items.map(\.name), ["Germany", "India", "Italy", "Japan"])
+        XCTAssertEqual(viewModel.offset, 4)
+        XCTAssertFalse(viewModel.loadFailed)
     }
 
     func testSortDescending() {
-        vm.limit = 5
-        vm.sortAsc = false
-        awaitNextItemsUpdate { vm.reload() }
+        viewModel.limit = 5
+        viewModel.sortAsc = false
+        awaitNextItemsUpdate { viewModel.reload() }
 
-        XCTAssertEqual(vm.items.map(\.name), ["United States", "United Kingdom", "Spain", "Poland", "Japan"])
+        XCTAssertEqual(viewModel.items.map(\.name), ["United States", "United Kingdom", "Spain", "Poland", "Japan"])
     }
 }

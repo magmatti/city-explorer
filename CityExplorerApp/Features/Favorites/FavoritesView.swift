@@ -2,14 +2,14 @@ import SwiftUI
 
 struct FavoritesView: View {
 
-    @StateObject private var vm: FavoritesViewModel
+    @StateObject private var viewModel: FavoritesViewModel
     private let api: GeoDBService
     private let repo: FavoritesRepository
     
     init(api: GeoDBService, repo: FavoritesRepository) {
         self.api = api
         self.repo = repo
-        _vm = StateObject(wrappedValue: FavoritesViewModel(repo: repo))
+        _viewModel = StateObject(wrappedValue: FavoritesViewModel(repo: repo))
     }
 
     var body: some View {
@@ -21,7 +21,7 @@ struct FavoritesView: View {
             .padding()
 
             List {
-                if vm.items.isEmpty {
+                if viewModel.items.isEmpty {
                     Section {
                         VStack(spacing: 8) {
                             Text("No favorites yet").font(.headline)
@@ -33,26 +33,26 @@ struct FavoritesView: View {
                         .padding(.vertical, 12)
                     }
                 } else {
-                    ForEach(vm.items.sorted(by: { $0.addedAt > $1.addedAt })) { f in
+                    ForEach(viewModel.items.sorted(by: { $0.addedAt > $1.addedAt })) { favorite in
 
                         NavigationLink {
                             CityDetailView(
-                                cityId: f.id,
-                                displayName: f.name,
-                                countryCode: f.countryCode,
-                                region: f.region,
+                                cityId: favorite.id,
+                                displayName: favorite.name,
+                                countryCode: favorite.countryCode,
+                                region: favorite.region,
                                 api: api,
                                 repo: repo
                             )
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(f.name).font(.headline)
-                                if let region = f.region {
-                                    Text("\(region), \(f.countryCode)")
+                                Text(favorite.name).font(.headline)
+                                if let region = favorite.region {
+                                    Text("\(region), \(favorite.countryCode)")
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 } else {
-                                    Text(f.countryCode)
+                                    Text(favorite.countryCode)
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 }
@@ -62,8 +62,8 @@ struct FavoritesView: View {
                         .listRowInsets(.init(top: 6, leading: 16, bottom: 6, trailing: 16))
                         .swipeActions {
                             Button(role: .destructive) {
-                                if let idx = vm.items.firstIndex(of: f) {
-                                    vm.remove(at: IndexSet(integer: idx))
+                                if let idx = viewModel.items.firstIndex(of: favorite) {
+                                    viewModel.remove(at: IndexSet(integer: idx))
                                 }
                             } label: { Label("Remove", systemImage: "trash") }
                         }

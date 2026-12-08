@@ -93,8 +93,8 @@ final class CitiesViewModel: ObservableObject {
         favoriteIds.contains(id)
     }
     
-    func toggle(_ f: FavoriteCity) {
-        repo.toggle(f)
+    func toggle(_ favorite: FavoriteCity) {
+        repo.toggle(favorite)
     }
     
     var favoritesRepo: FavoritesRepository { repo }
