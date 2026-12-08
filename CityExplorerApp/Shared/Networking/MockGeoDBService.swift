@@ -25,7 +25,7 @@ final class MockGeoDBService: GeoDBService {
                 id: "mock:\(countryCode):\(name)",
                 name: name,
                 countryCode: countryCode,
-                regionCode: region.code,
+                region: region.name,
                 latitude: info.0,
                 longitude: info.1,
                 population: info.2,
@@ -62,17 +62,14 @@ final class MockGeoDBService: GeoDBService {
         let cc = parts.count >= 2 ? String(parts[1]) : ""
         let cityName = parts.count >= 3 ? String(parts[2]) : id
 
-        let regionCode: String = {
-            guard let regions = regionsByCountry[cc] else { return "" }
-            return regions.first(where: { $0.capitalName == cityName })?.code ?? ""
-        }()
+        let region = regionsByCountry[cc]?.first(where: { $0.capitalName == cityName })?.name
 
         let info = coords[cityName] ?? (0, 0, nil, nil)
         let city = City(
             id: id,
             name: cityName,
             countryCode: cc,
-            regionCode: regionCode,
+            region: region,
             latitude: info.0,
             longitude: info.1,
             population: info.2,

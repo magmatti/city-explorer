@@ -33,8 +33,7 @@ final class FavoritesRepositoryTests: XCTestCase {
             id: "mock:PL:Warsaw",
             name: "Warsaw",
             countryCode: "PL",
-            regionCode: "",
-            regionName: ""
+            region: "Masovian Voivodeship"
         )
 
         XCTAssertFalse(repo.isFavorite(id: fav.id))
@@ -53,8 +52,7 @@ final class FavoritesRepositoryTests: XCTestCase {
             id: "mock:PL:Warsaw",
             name: "Warsaw",
             countryCode: "PL",
-            regionCode: "",
-            regionName: ""
+            region: "Masovian Voivodeship"
         )
         repo.toggle(fav)
         XCTAssertNotNil(repo.items.first)
@@ -79,8 +77,7 @@ final class FavoritesRepositoryTests: XCTestCase {
             id: "mock:PL:Warsaw",
             name: "Warsaw",
             countryCode: "PL",
-            regionCode: "",
-            regionName: ""
+            region: "Masovian Voivodeship"
         )
         
         repo.toggle(fav)

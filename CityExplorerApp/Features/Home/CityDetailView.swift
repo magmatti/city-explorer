@@ -33,8 +33,7 @@ struct CityDetailView: View {
             id: vm.city?.id ?? cityId,
             name: headerTitle,
             countryCode: countryCode,
-            regionCode: vm.city?.regionCode ?? "",
-            regionName: ""
+            region: vm.city?.region
         )
     }
 

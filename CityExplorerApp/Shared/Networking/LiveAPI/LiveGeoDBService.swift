@@ -106,7 +106,7 @@ final class LiveGeoDBService: GeoDBService {
                     id: String(lite.id),
                     name: lite.name,
                     countryCode: countryCode,
-                    regionCode: "",
+                    region: lite.region,
                     latitude: 0, longitude: 0,
                     population: nil,
                     timezone: nil
@@ -126,7 +126,7 @@ final class LiveGeoDBService: GeoDBService {
                 id: String(det.id ?? Int(id) ?? 0),
                 name: det.name,
                 countryCode: "",
-                regionCode: "",
+                region: det.region,
                 latitude: det.latitude,
                 longitude: det.longitude,
                 population: det.population,

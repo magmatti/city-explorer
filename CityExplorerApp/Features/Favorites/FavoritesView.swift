@@ -46,8 +46,8 @@ struct FavoritesView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(f.name).font(.headline)
-                                if !f.regionName.isEmpty {
-                                    Text("\(f.regionName), \(f.countryCode)")
+                                if let region = f.region {
+                                    Text("\(region), \(f.countryCode)")
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 } else {

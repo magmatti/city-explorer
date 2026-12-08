@@ -16,7 +16,7 @@ final class CityDetailsViewModelTests: XCTestCase {
             id: "mock:PL:Warsaw",
             name: "Warsaw",
             countryCode: "PL",
-            regionCode: "",
+            region: "Masovian Voivodeship",
             latitude: 52.2297,
             longitude: 21.0122,
             population: 1790000,

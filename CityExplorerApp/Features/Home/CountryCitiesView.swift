@@ -33,8 +33,7 @@ struct CountryCitiesView: View {
                         id: city.id,
                         name: city.name,
                         countryCode: vm.country.countryCode,
-                        regionCode: city.regionCode,
-                        regionName: ""
+                        region: city.region
                     )
 
                     HStack {
@@ -49,7 +48,7 @@ struct CountryCitiesView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(city.name).font(.headline)
-                                Text(vm.country.countryCode)
+                                Text(city.region ?? vm.country.countryCode)
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
