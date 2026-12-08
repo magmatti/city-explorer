@@ -1,0 +1,13 @@
+included:
+  - CityExplorerApp
+  - CityExplorerAppTests
+
+trailing_whitespace:
+  ignores_empty_lines: true
+
+identifier_name:
+  excluded:
+    - id
+    - x
+    - y
+    - i

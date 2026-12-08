@@ -45,3 +45,17 @@ open CityExplorerApp.xcodeproj
 ```
 
 Run `CityExplorerApp` on a simulator or a physical device (requires setting your own team in Signing & Capabilities).
+
+## Lint
+
+The project uses [SwiftLint](https://github.com/realm/SwiftLint). Install it and run it from the project root:
+
+```bash
+brew install swiftlint
+```
+
+```bash
+swiftlint
+```
+
+Rules are in `.swiftlint.yml`.
