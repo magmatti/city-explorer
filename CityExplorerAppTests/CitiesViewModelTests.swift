@@ -96,4 +96,23 @@ final class CitiesViewModelTests: XCTestCase {
         XCTAssertEqual(vm.items.map(\.name), ["Kraków"])
         XCTAssertEqual(vm.total, 1)
     }
+
+    func testFailedPageKeepsCurrentPage() {
+        vm.limit = 2
+        awaitNextItemsUpdate { vm.reload() }
+
+        service.shouldFail = true
+        let exp = expectation(description: "load failed")
+        var token: Any?
+        token = vm.$loadFailed.dropFirst().first(where: { $0 }).sink { _ in
+            exp.fulfill()
+            _ = token
+        }
+        vm.nextPage()
+        wait(for: [exp], timeout: 2.0)
+
+        XCTAssertEqual(vm.items.map(\.name), ["Warsaw", "Kraków"])
+        XCTAssertEqual(vm.offset, 0)
+        XCTAssertFalse(vm.isLoading)
+    }
 }

@@ -5,11 +5,13 @@ final class CityDetailsViewModel: ObservableObject {
     
     @Published var city: City?
     @Published var isLoading = false
+    @Published var loadFailed = false
     @Published private(set) var favoriteIds: Set<String> = []
     
     private let api: GeoDBService
     private let cityId: String
     private var bag = Set<AnyCancellable>()
+    private var currentLoad: AnyCancellable?
     
     private let repo: FavoritesRepository
 
@@ -30,12 +32,16 @@ final class CityDetailsViewModel: ObservableObject {
 
     func load() {
         isLoading = true
-        api.getCityDetails(by: cityId)
-            .sink { [weak self] c in
+        loadFailed = false
+        currentLoad = api.getCityDetails(by: cityId)
+            .sink { [weak self] completion in
+                guard let self, case .failure = completion else { return }
+                self.loadFailed = true
+                self.isLoading = false
+            } receiveValue: { [weak self] c in
                 self?.city = c
                 self?.isLoading = false
             }
-            .store(in: &bag)
     }
     
     func isFavorite(_ id: String) -> Bool {

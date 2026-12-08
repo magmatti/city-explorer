@@ -24,7 +24,7 @@ struct CityDetailView: View {
 
     private var headerTitle: String {
         let name = vm.city?.name.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        if name.isEmpty || name == "Unknown" { return fallbackName }
+        if name.isEmpty { return fallbackName }
         return name
     }
 
@@ -80,9 +80,9 @@ struct CityDetailView: View {
                         LabeledContent("Timezone", value: city.timezone ?? "—")
                         LabeledContent("Coords", value: String(format: "%.4f, %.4f", city.latitude, city.longitude))
                     }
-                } else {
+                } else if vm.loadFailed {
                     Section("Details") {
-                        Text("City not found").foregroundStyle(.secondary)
+                        LoadErrorView { vm.load() }
                     }
                 }
             }

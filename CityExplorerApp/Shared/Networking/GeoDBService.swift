@@ -6,14 +6,14 @@ protocol GeoDBService {
         offset: Int,
         query: String?,
         sortAsc: Bool
-    ) -> AnyPublisher<(items: [Country], total: Int), Never>
+    ) -> AnyPublisher<(items: [Country], total: Int), Error>
 
     func fetchCountryCities(
         countryCode: String,
         limit: Int,
         offset: Int,
         query: String?
-    ) -> AnyPublisher<(items: [City], total: Int), Never>
+    ) -> AnyPublisher<(items: [City], total: Int), Error>
 
-    func getCityDetails(by id: String) -> AnyPublisher<City, Never>
+    func getCityDetails(by id: String) -> AnyPublisher<City, Error>
 }

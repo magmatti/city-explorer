@@ -7,10 +7,20 @@ final class FakeGeoDBService: GeoDBService {
     var countries: [Country] = []
     var cities: [City] = []
     var cityDetails: [String: City] = [:]
+    var shouldFail = false
+
+    struct FakeError: Error {}
+
+    private func respond<T>(_ value: T) -> AnyPublisher<T, Error> {
+        if shouldFail {
+            return Fail(error: FakeError()).eraseToAnyPublisher()
+        }
+        return Just(value).setFailureType(to: Error.self).eraseToAnyPublisher()
+    }
 
     func fetchCountries(
         limit: Int, offset: Int, query: String?, sortAsc: Bool
-    ) -> AnyPublisher<(items: [Country], total: Int), Never> {
+    ) -> AnyPublisher<(items: [Country], total: Int), Error> {
         let filtered = countries.filter { c in
             guard let q = query, !q.isEmpty else { return true }
             return c.name.localizedCaseInsensitiveContains(q) ||
@@ -20,12 +30,12 @@ final class FakeGeoDBService: GeoDBService {
         let start = max(0, min(offset, sorted.count))
         let end = max(start, min(start + max(1, limit), sorted.count))
         let page = Array(sorted[start..<end])
-        return Just((page, sorted.count)).eraseToAnyPublisher()
+        return respond((items: page, total: sorted.count))
     }
 
     func fetchCountryCities(
         countryCode: String, limit: Int, offset: Int, query: String?
-    ) -> AnyPublisher<(items: [City], total: Int), Never> {
+    ) -> AnyPublisher<(items: [City], total: Int), Error> {
         let filtered = cities.filter { $0.countryCode == countryCode }.filter { c in
             guard let q = query, !q.isEmpty else { return true }
             return c.name.localizedCaseInsensitiveContains(q)
@@ -38,14 +48,13 @@ final class FakeGeoDBService: GeoDBService {
         let start = max(0, min(offset, sorted.count))
         let end = max(start, min(start + max(1, limit), sorted.count))
         let page = Array(sorted[start..<end])
-        return Just((page, sorted.count)).eraseToAnyPublisher()
+        return respond((items: page, total: sorted.count))
     }
 
-    func getCityDetails(by id: String) -> AnyPublisher<City, Never> {
-        let city = cityDetails[id] ?? City(
-            id: id, name: "Unknown", countryCode: "", regionCode: "",
-            latitude: 0, longitude: 0, population: nil, timezone: nil
-        )
-        return Just(city).eraseToAnyPublisher()
+    func getCityDetails(by id: String) -> AnyPublisher<City, Error> {
+        guard let city = cityDetails[id] else {
+            return Fail(error: FakeError()).eraseToAnyPublisher()
+        }
+        return respond(city)
     }
 }

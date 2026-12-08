@@ -24,6 +24,8 @@ struct CountryCitiesView: View {
             .padding(.horizontal)
 
             if vm.isLoading { ProgressView("Loading…").padding() }
+            
+            if vm.loadFailed { LoadErrorView { vm.retry() } }
 
             List {
                 ForEach(vm.items) { city in

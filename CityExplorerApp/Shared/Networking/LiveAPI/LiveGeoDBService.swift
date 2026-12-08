@@ -59,7 +59,7 @@ final class LiveGeoDBService: GeoDBService {
         offset: Int,
         query: String?,
         sortAsc: Bool
-    ) -> AnyPublisher<(items: [Country], total: Int), Never> {
+    ) -> AnyPublisher<(items: [Country], total: Int), Error> {
         var q: [URLQueryItem] = [
             .init(name: "limit", value: String(limit)),
             .init(name: "offset", value: String(offset)),
@@ -70,7 +70,7 @@ final class LiveGeoDBService: GeoDBService {
             q.append(.init(name: "namePrefix", value: query))
         }
         
-        return publisher(fallback: (items: [], total: 0)) {
+        return publisher {
             let page: GeoDBPage<CountryDTO> = try await self.send("geo/countries", query: q)
             let items = page.data.map { dto in Country(
                 countryCode: dto.code,
@@ -87,7 +87,7 @@ final class LiveGeoDBService: GeoDBService {
         limit: Int,
         offset: Int,
         query: String?
-    ) -> AnyPublisher<(items: [City], total: Int), Never> {
+    ) -> AnyPublisher<(items: [City], total: Int), Error> {
         let safeLimit = min(limit, 10)
         var q: [URLQueryItem] = [
             .init(name: "types", value: "CITY"),
@@ -97,7 +97,7 @@ final class LiveGeoDBService: GeoDBService {
         ]
         if let query, !query.isEmpty { q.append(.init(name: "namePrefix", value: query)) }
         
-        return publisher(fallback: (items: [], total: 0)) {
+        return publisher {
             let page: GeoDBPage<CityLiteDTO> =
                 try await self.send("geo/countries/\(countryCode)/places", query: q)
             
@@ -116,13 +116,8 @@ final class LiveGeoDBService: GeoDBService {
         }
     }
     
-    func getCityDetails(by id: String) -> AnyPublisher<City, Never> {
-        let unknown = City(
-            id: id, name: "Unknown", countryCode: "", regionCode: "",
-            latitude: 0, longitude: 0, population: nil, timezone: nil
-        )
-        
-        return publisher(fallback: unknown) {
+    func getCityDetails(by id: String) -> AnyPublisher<City, Error> {
+        publisher {
             if let cached = await self.detailCache.get(id) { return cached }
             
             let wrapped: GeoDBObject<PlaceDetailDTO> = try await self.send("geo/places/\(id)")
@@ -164,15 +159,18 @@ final class LiveGeoDBService: GeoDBService {
     }
     
     private func publisher<Output>(
-        fallback: Output,
         _ work: @escaping () async throws -> Output
-    ) -> AnyPublisher<Output, Never> {
+    ) -> AnyPublisher<Output, Error> {
         Deferred {
             let holder = TaskHolder()
-            return Future<Output, Never> { promise in
+            return Future<Output, Error> { promise in
                 holder.task = Task {
-                    let value = (try? await work()) ?? fallback
-                    if !Task.isCancelled { promise(.success(value)) }
+                    do {
+                        let value = try await work()
+                        if !Task.isCancelled { promise(.success(value)) }
+                    } catch {
+                        if !Task.isCancelled { promise(.failure(error)) }
+                    }
                 }
             }
             .handleEvents(receiveCancel: { holder.task?.cancel() })

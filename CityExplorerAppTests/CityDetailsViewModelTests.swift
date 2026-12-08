@@ -46,4 +46,13 @@ final class CityDetailsViewModelTests: XCTestCase {
         XCTAssertEqual(vm.city?.timezone, "Europe/Warsaw")
         XCTAssertEqual(vm.city?.latitude ?? 0, 52.2297, accuracy: 0.0001)
     }
+
+    func testFailedLoadLeavesCityEmpty() {
+        service.shouldFail = true
+        let failing = CityDetailsViewModel(cityId: "mock:PL:Warsaw", api: service, repo: FavoritesRepoPreviewMock())
+
+        XCTAssertNil(failing.city)
+        XCTAssertTrue(failing.loadFailed)
+        XCTAssertFalse(failing.isLoading)
+    }
 }

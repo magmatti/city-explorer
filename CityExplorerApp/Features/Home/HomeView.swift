@@ -40,6 +40,10 @@ struct HomeView: View {
                 ProgressView("Loading…").padding()
             }
             
+            if vm.loadFailed {
+                LoadErrorView { vm.retry() }
+            }
+            
             List {
                 ForEach(vm.items) { country in
                     NavigationLink {

@@ -10,6 +10,7 @@ final class CitiesViewModel: ObservableObject {
     @Published var total = 0
     @Published var limit = 10
     @Published var offset = 0
+    @Published var loadFailed = false
     @Published private(set) var favoriteIds: Set<String> = []
 
     let country: Country
@@ -17,6 +18,8 @@ final class CitiesViewModel: ObservableObject {
     private var bag = Set<AnyCancellable>()
     private var currentLoad: AnyCancellable?
     private let pageChanges = PassthroughSubject<Void, Never>()
+    private var shownOffset = 0
+    private var failedOffset: Int?
     
     private let repo: FavoritesRepository
 
@@ -42,17 +45,33 @@ final class CitiesViewModel: ObservableObject {
 
     func reload() {
         isLoading = true
+        loadFailed = false
+        let requestedOffset = offset
         currentLoad = api.fetchCountryCities(
             countryCode: country.countryCode,
             limit: limit,
             offset: offset,
             query: query
         )
-        .sink { [weak self] result in
-            self?.items = result.items
-            self?.total = result.total
-            self?.isLoading = false
+        .sink { [weak self] completion in
+            guard let self, case .failure = completion else { return }
+            self.failedOffset = requestedOffset
+            self.offset = self.shownOffset
+            self.loadFailed = true
+            self.isLoading = false
+        } receiveValue: { [weak self] result in
+            guard let self else { return }
+            self.items = result.items
+            self.total = result.total
+            self.shownOffset = requestedOffset
+            self.failedOffset = nil
+            self.isLoading = false
         }
+    }
+    
+    func retry() {
+        if let failedOffset { offset = failedOffset }
+        reload()
     }
 
     func nextPage() {

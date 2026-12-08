@@ -10,7 +10,7 @@ final class MockGeoDBService: GeoDBService {
         limit: Int,
         offset: Int,
         query: String?
-    ) -> AnyPublisher<(items: [City], total: Int), Never> {
+    ) -> AnyPublisher<(items: [City], total: Int), Error> {
 
         let regions = regionsByCountry[countryCode] ?? []
 
@@ -52,11 +52,12 @@ final class MockGeoDBService: GeoDBService {
         let page = (start < end) ? Array(sorted[start..<end]) : []
 
         return Just((items: page, total: total))
+            .setFailureType(to: Error.self)
             .delay(for: .milliseconds(200), scheduler: RunLoop.main)
             .eraseToAnyPublisher()
     }
 
-    func getCityDetails(by id: String) -> AnyPublisher<City, Never> {
+    func getCityDetails(by id: String) -> AnyPublisher<City, Error> {
         let parts = id.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false)
         let cc = parts.count >= 2 ? String(parts[1]) : ""
         let cityName = parts.count >= 3 ? String(parts[2]) : id
@@ -79,6 +80,7 @@ final class MockGeoDBService: GeoDBService {
         )
 
         return Just(city)
+            .setFailureType(to: Error.self)
             .delay(for: .milliseconds(200), scheduler: RunLoop.main)
             .eraseToAnyPublisher()
     }
@@ -88,7 +90,7 @@ final class MockGeoDBService: GeoDBService {
         offset: Int,
         query: String?,
         sortAsc: Bool
-    ) -> AnyPublisher<(items: [Country], total: Int), Never> {
+    ) -> AnyPublisher<(items: [Country], total: Int), Error> {
         let filtered = allCountries
             .filter { c in
                 guard let q = query, !q.isEmpty else { return true }
@@ -103,6 +105,7 @@ final class MockGeoDBService: GeoDBService {
         let page = Array(filtered[start..<end])
 
         return Just((page, total))
+            .setFailureType(to: Error.self)
             .delay(for: .milliseconds(250), scheduler: RunLoop.main)
             .eraseToAnyPublisher()
     }
