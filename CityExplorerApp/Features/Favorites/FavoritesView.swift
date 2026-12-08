@@ -40,6 +40,7 @@ struct FavoritesView: View {
                                 cityId: f.id,
                                 displayName: f.name,
                                 countryCode: f.countryCode,
+                                region: f.region,
                                 api: api,
                                 repo: repo
                             )

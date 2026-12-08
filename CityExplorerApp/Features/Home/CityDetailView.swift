@@ -7,18 +7,21 @@ struct CityDetailView: View {
 
     private let fallbackName: String
     private let countryCode: String
+    private let region: String?
     private let cityId: String
 
     init(
         cityId: String,
         displayName: String,
         countryCode: String,
+        region: String?,
         api: GeoDBService,
         repo: FavoritesRepository
     ) {
         _vm = StateObject(wrappedValue: CityDetailsViewModel(cityId: cityId, api: api, repo: repo))
         self.fallbackName = displayName
         self.countryCode = countryCode
+        self.region = region
         self.cityId = cityId
     }
 
@@ -33,7 +36,7 @@ struct CityDetailView: View {
             id: vm.city?.id ?? cityId,
             name: headerTitle,
             countryCode: countryCode,
-            region: vm.city?.region
+            region: vm.city?.region ?? region
         )
     }
 
@@ -127,6 +130,7 @@ struct CityDetailView: View {
         cityId: "mock:PL:Warsaw",
         displayName: "Warsaw",
         countryCode: "PL",
+        region: "Mazowieckie",
         api: MockGeoDBService(),
         repo: FavoritesRepoPreviewMock()
     )

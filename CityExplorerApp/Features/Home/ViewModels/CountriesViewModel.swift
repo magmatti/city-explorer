@@ -64,12 +64,14 @@ final class CountriesViewModel: ObservableObject {
     func nextPage() {
         guard offset + limit < total else { return }
         offset += limit
+        currentLoad = nil
         isLoading = true
         pageChanges.send()
     }
     
     func prevPage() {
         offset = max(0, offset - limit)
+        currentLoad = nil
         isLoading = true
         pageChanges.send()
     }

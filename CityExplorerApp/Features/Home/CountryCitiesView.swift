@@ -42,6 +42,7 @@ struct CountryCitiesView: View {
                                 cityId: city.id,
                                 displayName: city.name,
                                 countryCode: vm.country.countryCode,
+                                region: city.region,
                                 api: api,
                                 repo: vm.favoritesRepo
                             )
