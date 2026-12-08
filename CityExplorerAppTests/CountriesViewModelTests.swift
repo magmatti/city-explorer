@@ -1,6 +1,7 @@
 import XCTest
 @testable import CityExplorerApp
 
+@MainActor
 final class CountriesViewModelTests: XCTestCase {
 
     var service: FakeGeoDBService!

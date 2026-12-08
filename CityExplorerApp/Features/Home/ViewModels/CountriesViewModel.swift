@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 
+@MainActor
 final class CountriesViewModel: ObservableObject {
     
     @Published var items: [Country] = []
